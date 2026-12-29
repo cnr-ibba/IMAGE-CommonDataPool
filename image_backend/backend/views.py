@@ -16,6 +16,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 
 from .models import (
     Specimen, Organism, Files, Species2CommonName, DADISLink, Etag)
+from .renderers import DADIS_RENDERERS
 from .serializers import (
     SpecimenSerializer, OrganismSerializer, OrganismSerializerShort,
     SpecimenSerializerShort, FilesSerializer, Species2CommonNameSerializer,
@@ -471,6 +472,7 @@ class SpecimensDetailsView(generics.RetrieveUpdateDestroyAPIView):
 
 class ListOrganismsView(generics.ListCreateAPIView):
     serializer_class = OrganismSerializer
+    renderer_classes = DADIS_RENDERERS
     pagination_class = SmallResultsSetPagination
     permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
     filter_backends = [
@@ -552,6 +554,7 @@ class OrganismsDetailsView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Organism.objects.all()
     lookup_field = "data_source_id"
     serializer_class = OrganismSerializer
+    renderer_classes = DADIS_RENDERERS
     permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
 
 
@@ -640,6 +643,7 @@ class DADISLinkViewSet(viewsets.ModelViewSet):
 
     queryset = DADISLink.objects.select_related('species').all()
     serializer_class = DADISLinkSerializer
+    renderer_classes = DADIS_RENDERERS
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     pagination_class = LargeResultsSetPagination
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
